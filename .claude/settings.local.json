@@ -6,7 +6,25 @@
       "Bash(powershell -ExecutionPolicy Bypass -File \".specify/scripts/powershell/check-prerequisites.ps1\" -Json)",
       "Bash(python -m venv:*)",
       "Bash(alembic revision:*)",
-      "Bash(pip install:*)"
+      "Bash(pip install:*)",
+      "Bash(npm install)",
+      "Bash(npm run dev:*)",
+      "Bash(cat:*)",
+      "Bash(curl:*)",
+      "Bash(netstat:*)",
+      "Bash(findstr:*)",
+      "Bash(taskkill:*)",
+      "Bash(venv\\\\Scripts\\\\python.exe -m uvicorn:*)",
+      "Bash(./venv/Scripts/python.exe -m uvicorn:*)",
+      "Bash(./venv/Scripts/pip.exe install:*)",
+      "Bash(./venv/Scripts/alembic.exe upgrade:*)",
+      "Bash(python -m uvicorn:*)",
+      "Bash(timeout 5 tail:*)",
+      "Bash(dir /b:*)",
+      "Bash(if exist .next rmdir /s /q .next)",
+      "Bash(uvicorn app.main:app:*)",
+      "Bash(ping:*)",
+      "Bash(if exist .nextdevlock del .nextdevlock)"
     ]
   }
 }

@@ -1,133 +1,134 @@
-# Todo App - Full-Stack CRUD Application
+# Todo App - Full-Stack Application (Hackathon Phase II)
 
-**Phase II: Full-Stack Web Application**
+A modern Todo application built with Next.js 14, FastAPI, and Neon PostgreSQL. Built using V0 by Vercel for frontend and Claude Code for backend.
 
-A multi-user todo task management application built with Next.js, FastAPI, and PostgreSQL.
 
-## 🏗️ Architecture
+## 📁 Project Structure
 
-```
-ToDoApp/
-├── frontend/          # Next.js 16 + TypeScript + Tailwind CSS
-├── backend/           # FastAPI + SQLModel + PostgreSQL
-└── specs/             # Feature specifications and planning docs
-```
+hackathon-todo/
+├── frontend/ # Next.js 14 app (V0-generated)
+│ ├── app/ # App Router pages
+│ ├── components/ui/ # UI components (V0)
+│ │ ├── add-todo-form.tsx
+│ │ ├── todo-list.tsx
+│ │ ├── todo-item.tsx
+│ │ └── dashboard-header.tsx
+│ └── lib/api.ts # API client
+├── backend/ # FastAPI server
+│ ├── main.py # FastAPI app
+│ ├── models.py # SQLModel models
+│ └── routes/tasks.py # Task API routes
+└── specs/ # Spec-Kit specifications
+text
 
-## 🚀 Features
 
-- ✅ Create, Read, Update, Delete tasks
-- ✅ Multi-user support with JWT authentication
-- ✅ User isolation (users only see their own tasks)
-- ✅ Responsive UI (mobile + desktop)
-- ✅ Priority levels and task filtering
-- ✅ Due date management
+## ✨ Features
+- ✅ **Task Management** - Add, edit, delete, mark complete
+- ✅ **User Authentication** - JWT with Better Auth
+- ✅ **Real-time Updates** - Auto-refresh task list
+- ✅ **Responsive Design** - Mobile-first UI (V0-generated)
+- ✅ **Modern UI** - Tailwind CSS + shadcn components
 
 ## 🛠️ Tech Stack
+### Frontend (V0 by Vercel)
+- **Framework:** Next.js 14 (App Router)
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS
+- **UI Components:** shadcn/ui
+- **Authentication:** Better Auth
 
-### Frontend
-- **Framework**: Next.js 16 (App Router)
-- **Language**: TypeScript
-- **Styling**: Tailwind CSS
-- **Auth**: Better Auth (JWT)
+### Backend (Claude Code)
+- **Framework:** FastAPI (Python)
+- **ORM:** SQLModel
+- **Database:** Neon PostgreSQL (Serverless)
+- **Authentication:** JWT tokens
 
-### Backend
-- **Framework**: FastAPI
-- **ORM**: SQLModel
-- **Database**: Neon PostgreSQL
-- **Auth**: JWT (python-jose)
+## 🚀 Getting Started
 
-## 📋 Prerequisites
-
-- Node.js 18+
+### Prerequisites
+- Node.js 18+ 
 - Python 3.11+
-- PostgreSQL 15+ (or Neon account)
+- Git
 
-## 🚀 Quick Start
+### Installation
+1. **Clone repository:**
+   ```bash
+   git clone https://github.com/Mehreen676/Hackathon_02_phase_02_fullstack_ToDoApp.git
+   cd Hackathon_02_phase_02_fullstack_ToDoApp
 
-### Backend Setup
+Frontend setup:
+bash
 
-```bash
+cd frontend
+npm install
+cp .env.local.example .env.local
+# Add environment variables
+npm run dev
+
+Backend setup:
+bash
+
 cd backend
-
-# Create virtual environment
 python -m venv venv
 source venv/bin/activate  # On Windows: venv\Scripts\activate
-
-# Install dependencies
 pip install -r requirements.txt
-
-# Configure environment
 cp .env.example .env
-# Edit .env with your DATABASE_URL and JWT_SECRET
+# Add environment variables
+uvicorn main:app --reload
 
-# Run migrations
-alembic upgrade head
+    Open browser:
 
-# Start server
-uvicorn app.main:app --reload
-```
+        Frontend: http://localhost:3000
 
-Backend will run at `http://localhost:8000`
+        Backend API: http://localhost:8000
 
-### Frontend Setup
+        API Docs: http://localhost:8000/docs
 
-```bash
-cd frontend
 
-# Install dependencies
-npm install
+🔧 Environment Variables
+Frontend (.env.local)
+env
 
-# Configure environment
-cp .env.local.example .env.local
-# Edit .env.local with your API_URL
+NEXT_PUBLIC_API_URL=http://localhost:8000
+BETTER_AUTH_SECRET=your_secret_key
 
-# Start development server
-npm run dev
-```
+Backend (.env)
+env
 
-Frontend will run at `http://localhost:3000`
+DATABASE_URL=your_neon_postgres_url
+SECRET_KEY=your_jwt_secret
 
-## 📖 Documentation
+📚 API Documentation
+Task Endpoints
 
-- [Feature Specification](specs/001-fullstack-todo-crud/spec.md)
-- [Implementation Plan](specs/001-fullstack-todo-crud/plan.md)
-- [Task Breakdown](specs/001-fullstack-todo-crud/tasks.md)
-- [Constitution](. specify/memory/constitution.md)
+    GET /api/tasks - List all tasks
 
-## 🔒 Security
+    POST /api/tasks - Create new task
 
-- JWT-based authentication
-- User isolation enforced at database level
-- Input sanitization (XSS prevention)
-- CORS protection
-- Environment variable management
+    PUT /api/tasks/{id} - Update task
 
-## 🧪 Testing
+    DELETE /api/tasks/{id} - Delete task
 
-```bash
-# Backend tests
-cd backend
-pytest
+    PATCH /api/tasks/{id}/complete - Mark complete
 
-# Frontend tests
-cd frontend
-npm test
-```
+🎯 Hackathon Progress
 
-## 📦 Deployment
+    Phase I: Python console app
 
-- **Frontend**: Vercel
-- **Backend**: Railway / Render
-- **Database**: Neon PostgreSQL
+    Phase II: Full-stack web app (Current)
 
-## 📄 License
+    Phase III: AI Chatbot
+
+    Phase IV: Kubernetes deployment
+
+    Phase V: Cloud deployment with Kafka
+
+📄 License
 
 MIT License
+👥 Contributors
 
-## 🤝 Contributing
+    Mehreen Asghar Ali
 
-This is a hackathon project following Spec-Driven Development principles.
-
----
-
-**Built with ❤️ for Hackathon II: Evolution of Todo**
+Built for Hackathon II - Spec-Driven Development
+text

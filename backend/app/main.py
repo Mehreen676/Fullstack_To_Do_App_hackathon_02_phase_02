@@ -20,7 +20,7 @@ app = FastAPI(
     redoc_url="/redoc",
 )
 
-# CORS configuration - allow frontend origin
+# CORS configuration - use settings from config
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.cors_origins_list,
@@ -98,9 +98,9 @@ async def startup_event():
 
     Initialize database tables on startup.
     """
-    # Note: In production, use Alembic migrations instead
-    # init_db()  # Commented out - use migrations
-    pass
+    # Initialize database tables
+    init_db()
+    print("Backend server started successfully. Database tables initialized.")
 
 
 @app.get("/", tags=["Health"])
